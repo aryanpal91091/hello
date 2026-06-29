@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+  
+  <title>Aryan Pal | B.Tech AIML Student Portfolio (Interactive Demo)</title>
+  <meta name="description" content="Explore the portfolio of Aryan Pal, a B.Tech AIML student specializing in AI/ML engineering, competitive programming, and web development.">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Outfit:wght@100;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dark: {
+              bg: '#030014',
+              card: 'rgba(255, 255, 255, 0.03)',
+              border: 'rgba(255, 255, 255, 0.08)',
+            },
+            light: {
+              bg: '#f8fafc',
+              card: 'rgba(255, 255, 255, 0.7)',
+              border: 'rgba(0, 0, 0, 0.05)',
+            },
+            accent: {
+              blue: '#00f2fe',
+              purple: '#4facfe',
+              neon: '#a855f7',
+            }
+          },
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style type="text/css">
+    /* Glassmorphism */
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px) saturate(120%);
+      -webkit-backdrop-filter: blur(16px) saturate(120%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    html:not(.dark) .glassmorphism {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030014;
+    }
+    html:not(.dark) ::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #a855f7 0%, #4facfe 100%);
+    }
+
+    /* Glows */
+    .glow-border {
+      position: relative;
+      border-radius: 12px;
+    }
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(90deg, #00f2fe, #4facfe, #a855f7, #00f2fe);
+      background-size: 400% 400%;
+      z-index: -1;
+      border-radius: 13px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      animation: glow-animation 8s linear infinite;
+    }
+    .glow-border:hover::before {
+      opacity: 1;
+    }
+
+    /* Floating profile circular image */
+    @keyframes float-avatar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-avatar-glow {
+      animation: float-avatar 6s ease-in-out infinite;
+      box-shadow: 0 0 25px rgba(0, 242, 254, 0.35);
+    }
+
+    /* Gradient Text */
+    .text-gradient-purple-blue {
+      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Cyber grid */
+    .bg-grid-cyber {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+    }
+    
+    html:not(.dark) .bg-grid-cyber {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(79, 172, 254, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    }
+
+    /* Custom circular lag cursor */
+    #custom-cursor-dot {
+      transition: width 0.2s, height 0.2s;
+    }
+
+    @keyframes glow-animation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body class="bg-[#030014] text-[#f8fafc] dark:bg-[#030014] dark:text-[#f8fafc] light:bg-[#f8fafc] light:text-[#0f172a] overflow-x-hidden antialiased font-outfit">
+
+  <!-- Custom Lag Cursor elements -->
+  <div id="custom-cursor-circle" class="hidden md:block fixed pointer-events-none z-50 w-8 h-8 rounded-full border border-accent-blue/40 -translate-x-1/2 -translate-y-1/2 mix-blend-screen transition-all duration-75" style="box-shadow: 0 0 10px rgba(0, 242, 254, 0.15)"></div>
+  <div id="custom-cursor-dot" class="hidden md:block fixed pointer-events-none z-50 w-2 h-2 rounded-full bg-accent-purple -translate-x-1/2 -translate-y-1/2"></div>
+
+  <!-- Particle canvas -->
+  <canvas id="neural-bg" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="fixed inset-0 z-50 bg-[#030014] flex flex-col items-center justify-center space-y-6 transition-opacity duration-500">
+    <div class="space-y-3 text-center">
+      <h1 class="font-orbitron text-2xl font-black text-gradient-purple-blue tracking-[0.25em] uppercase animate-pulse">
+        Aryan Pal
+      </h1>
+      <div class="text-[9px] font-orbitron tracking-widest text-slate-500 uppercase">
+        Initializing cognitive core layers...
+      </div>
+    </div>
+    
+    <div class="w-64 h-[2px] bg-slate-900 rounded-full overflow-hidden border border-white/5 relative">
+      <div id="loader-bar" class="h-full bg-gradient-to-r from-accent-blue via-accent-purple to-accent-neon rounded-full w-0 transition-all duration-100"></div>
+    </div>
+    <span id="loader-percent" class="font-orbitron font-semibold text-[10px] text-accent-blue mt-2">0%</span>
+  </div>
+
+  <!-- Form Submit Success Toast -->
+  <div id="contact-toast" class="fixed bottom-6 right-6 z-50 glassmorphism px-6 py-4 rounded-xl border border-emerald-500/30 items-center space-x-3 shadow-[0_4px_20px_rgba(16,185,129,0.2)] hidden transition-all duration-300 transform translate-y-10 opacity-0">
+    <span class="flex h-3 w-3 relative">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+    </span>
+    <div class="text-sm font-semibold text-emerald-400 font-orbitron">
+      Message Transmitted Successfully!
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div id="app-content" class="relative z-10 opacity-0 transition-opacity duration-1000">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6">
+      <!-- Scroll progress bar -->
+      <div id="nav-scroll-progress" class="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-accent-blue via-accent-purple to-accent-neon w-0 transition-all duration-100"></div>
+
+      <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center space-x-2">
+          <span class="font-orbitron font-extrabold text-xl tracking-wider text-gradient-purple-blue">
+            AP.AI
+          </span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden lg:flex items-center space-x-8">
+          <ul class="flex space-x-8">
+            <li><a href="#home" class="nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-accent-blue py-1">Home</a></li>
+            <li><a href="#about" class="nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-slate-400 light:text-slate-600 py-1">About</a></li>
+            <li><a href="#skills" class="nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-slate-400 light:text-slate-600 py-1">Skills</a></li>
+            <li><a href="#projects" class="nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-slate-400 light:text-slate-600 py-1">Projects</a></li>
+            <li><a href="#experience" class="nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-slate-400 light:text-slate-600 py-1">Experience</a></li>
+            <li><a href="#certifications" class="nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-slate-400 light:text-slate-600 py-1">Certifications</a></li>
+            <li><a href="#achievements" class="nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-slate-400 light:text-slate-600 py-1">Achievements</a></li>
+            <li><a href="#education" class="nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-slate-400 light:text-slate-600 py-1">Education</a></li>
+            <li><a href="#contact" class="nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-slate-400 light:text-slate-600 py-1">Contact</a></li>
+          </ul>
+
+          <button id="theme-toggle" class="p-2.5 rounded-full glassmorphism text-slate-300 light:text-slate-700 hover:text-accent-blue transition-colors focus:outline-none" aria-label="Toggle Theme">
+            <i id="theme-icon" class="fas fa-sun text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Mobile triggers -->
+        <div class="flex items-center space-x-4 lg:hidden">
+          <button id="theme-toggle-mobile" class="p-2.5 rounded-full glassmorphism text-slate-300 light:text-slate-700 hover:text-accent-blue transition-colors focus:outline-none" aria-label="Toggle Theme">
+            <i id="theme-icon-mobile" class="fas fa-sun text-xs"></i>
+          </button>
+          
+          <button id="mobile-menu-btn" class="p-2.5 rounded-full glassmorphism text-slate-300 light:text-slate-700 hover:text-accent-blue transition-colors focus:outline-none" aria-label="Toggle Mobile Menu">
+            <i id="menu-burger" class="fas fa-bars text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile drawer -->
+      <div id="mobile-menu" class="hidden w-full bg-[#030014]/95 light:bg-[#f8fafc]/95 border-b border-white/5 light:border-black/5 backdrop-blur-lg overflow-hidden">
+        <ul class="px-6 py-6 flex flex-col space-y-4">
+          <li><a href="#home" class="block py-2 text-sm font-semibold font-orbitron uppercase tracking-wider text-accent-blue nav-mobile-link">Home</a></li>
+          <li><a href="#about" class="block py-2 text-sm font-semibold font-orbitron uppercase tracking-wider text-slate-400 light:text-slate-700 nav-mobile-link">About</a></li>
+          <li><a href="#skills" class="block py-2 text-sm font-semibold font-orbitron uppercase tracking-wider text-slate-400 light:text-slate-700 nav-mobile-link">Skills</a></li>
+          <li><a href="#projects" class="block py-2 text-sm font-semibold font-orbitron uppercase tracking-wider text-slate-400 light:text-slate-700 nav-mobile-link">Projects</a></li>
+          <li><a href="#experience" class="block py-2 text-sm font-semibold font-orbitron uppercase tracking-wider text-slate-400 light:text-slate-700 nav-mobile-link">Experience</a></li>
+          <li><a href="#certifications" class="block py-2 text-sm font-semibold font-orbitron uppercase tracking-wider text-slate-400 light:text-slate-700 nav-mobile-link">Certifications</a></li>
+          <li><a href="#achievements" class="block py-2 text-sm font-semibold font-orbitron uppercase tracking-wider text-slate-400 light:text-slate-700 nav-mobile-link">Achievements</a></li>
+          <li><a href="#education" class="block py-2 text-sm font-semibold font-orbitron uppercase tracking-wider text-slate-400 light:text-slate-700 nav-mobile-link">Education</a></li>
+          <li><a href="#contact" class="block py-2 text-sm font-semibold font-orbitron uppercase tracking-wider text-slate-400 light:text-slate-700 nav-mobile-link">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden bg-grid-cyber">
+      <div class="absolute top-1/4 left-1/4 w-[300px] h-[300px] bg-accent-blue/10 dark:bg-accent-blue/20 rounded-full blur-[120px] pointer-events-none"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-[350px] h-[350px] bg-accent-neon/10 dark:bg-accent-neon/20 rounded-full blur-[140px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
+        <!-- Content Column -->
+        <div class="lg:col-span-7 flex flex-col justify-center space-y-6 text-center lg:text-left">
+          <div>
+            <span class="px-4 py-1.5 rounded-full text-xs font-orbitron font-semibold tracking-widest text-accent-blue bg-accent-blue/10 border border-accent-blue/20 inline-block mb-4">
+              WELCOME TO MY PORTFOLIO
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold font-orbitron tracking-tight leading-tight">
+              Hi, I'm <span class="text-gradient-purple-blue">Aryan Pal</span>
+            </h1>
+          </div>
+
+          <div class="h-12 flex items-center justify-center lg:justify-start">
+            <h2 class="text-lg sm:text-xl md:text-2xl font-medium text-slate-300 light:text-slate-700">
+              I am a <span id="typewriter" class="text-accent-blue font-bold border-r-2 border-accent-blue animate-pulse pr-1"></span>
+            </h2>
+          </div>
+
+          <p class="text-base sm:text-lg text-slate-400 light:text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+            "Building intelligent solutions with AI, clean code, and innovative thinking."
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+            <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-accent-blue to-accent-purple text-slate-900 font-orbitron font-bold rounded-lg shadow-lg hover:shadow-[0_0_20px_rgba(0,242,254,0.4)] transition-all hover:scale-105 flex items-center justify-center space-x-2">
+              <span>View Projects</span>
+              <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+
+            <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 glassmorphism font-orbitron text-slate-200 light:text-slate-800 hover:text-accent-blue border border-white/10 hover:border-accent-blue/30 rounded-lg transition-all hover:scale-105 flex items-center justify-center">
+              Contact Me
+            </a>
+
+            <a href="public/aryan_pal_resume.pdf" download="Aryan_Pal_Resume.pdf" class="w-full sm:w-auto px-8 py-3.5 bg-slate-900/50 light:bg-slate-200/50 border border-slate-700/50 text-slate-300 light:text-slate-700 rounded-lg hover:text-white light:hover:text-black hover:border-slate-500 transition-all flex items-center justify-center space-x-2">
+              <i class="fas fa-download text-xs"></i>
+              <span>Resume</span>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-center lg:justify-start space-x-6 pt-6">
+            <a href="https://github.com/aryan-pal" target="_blank" class="text-slate-400 light:text-slate-600 hover:text-accent-blue hover:scale-110 transition-all text-xl" aria-label="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://linkedin.com/in/aryan-pal" target="_blank" class="text-slate-400 light:text-slate-600 hover:text-accent-blue hover:scale-110 transition-all text-xl" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:palaryan7546@gmail.com" class="text-slate-400 light:text-slate-600 hover:text-accent-blue hover:scale-110 transition-all text-xl" aria-label="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Circular Avatar Column -->
+        <div class="lg:col-span-5 flex justify-center items-center">
+          <div class="relative w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] group">
+            <div class="absolute inset-0 bg-gradient-to-r from-accent-blue via-accent-purple to-accent-neon rounded-full opacity-30 blur-2xl"></div>
+            
+            <div class="absolute inset-1.5 rounded-full overflow-hidden border-2 border-accent-blue/50 dark:bg-slate-900 bg-slate-200 backdrop-blur-md flex items-center justify-center shadow-2xl z-10 float-avatar-glow">
+              <img src="src/assets/profile.jpg" alt="Aryan Pal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600'">
+            </div>
+            
+            <div class="absolute -top-1 -left-1 w-6 h-6 border-t-2 border-l-2 border-accent-blue z-20 pointer-events-none"></div>
+            <div class="absolute -top-1 -right-1 w-6 h-6 border-t-2 border-r-2 border-accent-purple z-20 pointer-events-none"></div>
+            <div class="absolute -bottom-1 -left-1 w-6 h-6 border-b-2 border-l-2 border-accent-neon z-20 pointer-events-none"></div>
+            <div class="absolute -bottom-1 -right-1 w-6 h-6 border-b-2 border-r-2 border-accent-blue z-20 pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="py-24 relative overflow-hidden">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent-purple/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-orbitron text-gradient-purple-blue inline-block">
+            About Me
+          </h2>
+          <div class="h-[2px] w-20 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+          <div class="lg:col-span-7">
+            <div class="glassmorphism p-8 md:p-10 rounded-2xl h-full flex flex-col justify-between relative overflow-hidden border border-white/5">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-accent-blue/5 rounded-full blur-2xl pointer-events-none"></div>
+              
+              <div class="space-y-6">
+                <div class="text-accent-blue font-orbitron font-semibold tracking-wider text-sm uppercase">
+                  Professional Summary
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold font-orbitron text-slate-100 dark:text-slate-100 light:text-slate-800 leading-snug">
+                  Enthusiastic Python Developer & <span class="text-gradient-purple-blue">AIML Engineer</span>
+                </h3>
+                <p class="text-slate-300 light:text-slate-700 leading-relaxed font-light text-justify text-sm sm:text-base">
+                  Enthusiastic and detail-oriented Entry-Level Python Developer with a strong foundation in programming fundamentals and problem-solving. Proficient in writing clean, efficient, and well-documented Python code. Skilled in working with libraries like Pandas, NumPy and familiar with version control tools like Git. Eager to contribute to real-world projects, learn from experienced developers, and grow in a collaborative environment. Passionate about building scalable solutions and continuously improving coding skills. Looking for an opportunity to kickstart a career in software development.
+                </p>
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-slate-800/30 light:border-slate-300/30 flex flex-wrap gap-x-8 gap-y-4 text-xs font-orbitron tracking-wide text-slate-400 light:text-slate-500">
+                <div>
+                  <span class="text-slate-500 mr-2">LOCATION:</span>
+                  <span class="font-semibold text-slate-300 light:text-slate-700">Dewas, India</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 mr-2">FIELD:</span>
+                  <span class="font-semibold text-slate-300 light:text-slate-700">AI / ML & Full Stack</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-center space-y-6">
+            <h4 class="text-lg font-bold font-orbitron text-slate-200 light:text-slate-800 px-1">
+              Core Passions & Strengths
+            </h4>
+            <div class="space-y-4">
+              <!-- Item 1 -->
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex items-start space-x-4">
+                <div class="p-2.5 rounded-lg bg-slate-900/60 light:bg-slate-200/60 text-accent-blue flex-shrink-0">
+                  <i class="fas fa-code"></i>
+                </div>
+                <div>
+                  <h5 class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Python Development</h5>
+                  <p class="text-xs text-slate-400 light:text-slate-600 mt-1 leading-relaxed">Writing clean, efficient, and well-documented Python code using robust OOP principles.</p>
+                </div>
+              </div>
+              
+              <!-- Item 2 -->
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex items-start space-x-4">
+                <div class="p-2.5 rounded-lg bg-slate-900/60 light:bg-slate-200/60 text-accent-purple flex-shrink-0">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <div>
+                  <h5 class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Problem Solving</h5>
+                  <p class="text-xs text-slate-400 light:text-slate-600 mt-1 leading-relaxed">Solving real-world numerical and logical problems using data-driven algorithms.</p>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex items-start space-x-4">
+                <div class="p-2.5 rounded-lg bg-slate-900/60 light:bg-slate-200/60 text-accent-neon flex-shrink-0">
+                  <i class="fas fa-search"></i>
+                </div>
+                <div>
+                  <h5 class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Web Scraping & Analytics</h5>
+                  <p class="text-xs text-slate-400 light:text-slate-600 mt-1 leading-relaxed">Parsing complex markup, mining text libraries, and extracting semantic insights.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="py-24 relative overflow-hidden bg-grid-cyber">
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-orbitron text-gradient-purple-blue inline-block">
+            Skills & Expertise
+          </h2>
+          <div class="h-[2px] w-20 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-2"></div>
+        </div>
+
+        <div class="space-y-12">
+          <!-- Programming -->
+          <div class="space-y-6">
+            <h3 class="text-lg font-bold font-orbitron text-slate-300 light:text-slate-700 tracking-wider pl-3 border-l-4 border-accent-blue">Programming Languages</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-emerald-400 text-2xl"><i class="fab fa-python"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">90%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Python</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-blue-500 font-bold font-mono">C++</span> <span class="text-xs font-semibold font-orbitron text-accent-blue">85%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">C / C++</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-orange-500 text-2xl"><i class="fab fa-java"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">75%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Java</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-yellow-400 text-2xl"><i class="fab fa-js"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">80%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">JavaScript</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div class="space-y-6">
+            <h3 class="text-lg font-bold font-orbitron text-slate-300 light:text-slate-700 tracking-wider pl-3 border-l-4 border-accent-blue">Frontend Web Dev</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-orange-600 text-2xl"><i class="fab fa-html5"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">95%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">HTML5</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-sky-500 text-2xl"><i class="fab fa-css3-alt"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">90%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">CSS3</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-cyan-400 text-2xl"><i class="fab fa-react"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">85%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">React</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-sky-400 text-2xl"><i class="fas fa-wind"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">88%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Tailwind CSS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div class="space-y-6">
+            <h3 class="text-lg font-bold font-orbitron text-slate-300 light:text-slate-700 tracking-wider pl-3 border-l-4 border-accent-blue">Backend & Database</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-emerald-500 text-2xl"><i class="fab fa-node-js"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">75%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Node.js</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-slate-300 font-bold text-xs uppercase font-orbitron">EXP</span> <span class="text-xs font-semibold font-orbitron text-accent-blue">70%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Express.js</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-emerald-600 font-bold text-xs font-mono">MDB</span> <span class="text-xs font-semibold font-orbitron text-accent-blue">78%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">MongoDB</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-amber-500 text-2xl"><i class="fas fa-database"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">80%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">SQL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI/ML -->
+          <div class="space-y-6">
+            <h3 class="text-lg font-bold font-orbitron text-slate-300 light:text-slate-700 tracking-wider pl-3 border-l-4 border-accent-blue">Artificial Intelligence & ML</h3>
+            <div class="grid grid-cols-2 gap-6 max-w-2xl">
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-fuchsia-400 text-2xl"><i class="fas fa-brain"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">88%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Machine Learning</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-indigo-400 text-2xl"><i class="fas fa-robot"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">85%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Artificial Intelligence</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="space-y-6">
+            <h3 class="text-lg font-bold font-orbitron text-slate-300 light:text-slate-700 tracking-wider pl-3 border-l-4 border-accent-blue">Tools & Environments</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-slate-300 text-2xl"><i class="fab fa-github"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">90%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Git & GitHub</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-orange-600 text-2xl"><i class="fas fa-book-open"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">85%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Jupyter Notebook</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-purple-500 text-2xl"><i class="fas fa-code-branch"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">85%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Visual Studio</span>
+              </div>
+              <div class="glassmorphism p-5 rounded-xl border border-white/5 flex flex-col justify-between glow-border hover:scale-105 transition-all">
+                <div class="flex justify-between items-center mb-4"><span class="text-emerald-500 text-2xl"><i class="fas fa-file-excel"></i></span> <span class="text-xs font-semibold font-orbitron text-accent-blue">80%</span></div>
+                <span class="text-sm font-bold font-orbitron text-slate-200 light:text-slate-800">Advanced Excel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 relative overflow-hidden">
+      <div class="absolute top-1/3 right-1/4 w-[350px] h-[350px] bg-accent-blue/5 rounded-full blur-[140px] pointer-events-none"></div>
+      <div class="absolute bottom-1/3 left-1/4 w-[350px] h-[350px] bg-accent-neon/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-orbitron text-gradient-purple-blue inline-block">
+            Featured Projects
+          </h2>
+          <div class="h-[2px] w-20 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-2"></div>
+          <p class="text-slate-400 light:text-slate-600 mt-4 max-w-xl mx-auto font-light text-sm">
+            Showcasing Python development, data wrangling pipelines, and text analysis implementations.
+          </p>
+        </div>
+
+        <!-- Project filter list -->
+        <div class="flex justify-center items-center space-x-4 mb-16">
+          <button onclick="filterProjects('all')" id="filter-btn-all" class="filter-btn px-5 py-2 rounded-full font-orbitron text-xs font-semibold tracking-wider transition-all border bg-gradient-to-r from-accent-blue to-accent-purple text-slate-900 border-transparent shadow-lg">
+            All Projects
+          </button>
+          <button onclick="filterProjects('analytics')" id="filter-btn-analytics" class="filter-btn px-5 py-2 rounded-full font-orbitron text-xs font-semibold tracking-wider transition-all border glassmorphism border-white/5 text-slate-400 light:text-slate-600 hover:text-accent-blue hover:border-accent-blue/35">
+            Data Analytics
+          </button>
+          <button onclick="filterProjects('nlp')" id="filter-btn-nlp" class="filter-btn px-5 py-2 rounded-full font-orbitron text-xs font-semibold tracking-wider transition-all border glassmorphism border-white/5 text-slate-400 light:text-slate-600 hover:text-accent-blue hover:border-accent-blue/35">
+            Automation & NLP
+          </button>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
+          <!-- Project 1 -->
+          <div class="project-card group glassmorphism rounded-2xl overflow-hidden border border-white/5 flex flex-col hover:shadow-lg transition-all duration-300" data-category="nlp">
+            <div class="h-60 overflow-hidden relative">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#030014]/90 via-transparent to-transparent z-10"></div>
+              <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&q=80&w=600" alt="Web Scraping" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute top-4 left-4 z-20">
+                <span class="px-3 py-1 text-[9px] font-orbitron font-bold tracking-widest rounded bg-slate-950/70 border border-white/10 text-accent-blue backdrop-blur-sm uppercase">Automation & NLP</span>
+              </div>
+            </div>
+            <div class="p-8 flex flex-col justify-between flex-grow space-y-6">
+              <div class="space-y-4">
+                <h3 class="text-xl sm:text-2xl font-bold font-orbitron text-slate-100 light:text-slate-800">Web Scraping & Text Analytics Project</h3>
+                <p class="text-slate-400 light:text-slate-600 text-sm leading-relaxed font-light font-orbitron italic">"A Python-based workflow system that harvests article structures and evaluates semantic metadata."</p>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-300 light:text-slate-700 font-light leading-relaxed">
+                  <li class="relative pl-5 before:content-['⚡'] before:absolute before:left-0 before:text-accent-blue before:text-[10px]">Developed a Python-based solution to scrape articles and structured data using Requests and BeautifulSoup.</li>
+                  <li class="relative pl-5 before:content-['⚡'] before:absolute before:left-0 before:text-accent-blue before:text-[10px]">Implemented data extraction workflows to collect, parse, and store text data in structured CSV/text formats.</li>
+                  <li class="relative pl-5 before:content-['⚡'] before:absolute before:left-0 before:text-accent-blue before:text-[10px]">Built a word frequency analysis pipeline to identify keyword distribution, enabling insights into content trends.</li>
+                </ul>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-[9px] rounded bg-slate-900/60 light:bg-slate-200/60 border border-slate-800/20 text-slate-400 font-mono">Python</span>
+                <span class="px-2 py-0.5 text-[9px] rounded bg-slate-900/60 light:bg-slate-200/60 border border-slate-800/20 text-slate-400 font-mono">BeautifulSoup</span>
+                <span class="px-2 py-0.5 text-[9px] rounded bg-slate-900/60 light:bg-slate-200/60 border border-slate-800/20 text-slate-400 font-mono">Requests</span>
+                <span class="px-2 py-0.5 text-[9px] rounded bg-slate-900/60 light:bg-slate-200/60 border border-slate-800/20 text-slate-400 font-mono">GitHub</span>
+              </div>
+              <div class="flex items-center justify-between pt-5 border-t border-slate-800/30">
+                <a href="https://github.com/aryan-pal" target="_blank" class="flex items-center space-x-2 text-sm text-slate-400 light:text-slate-600 hover:text-white light:hover:text-black">
+                  <i class="fab fa-github"></i> <span class="font-orbitron font-semibold tracking-wide">Repository</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 text-sm text-accent-blue hover:text-accent-purple" onclick="event.preventDefault()">
+                  <i class="fas fa-external-link-alt"></i> <span class="font-orbitron font-semibold tracking-wide">Live Demo</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card group glassmorphism rounded-2xl overflow-hidden border border-white/5 flex flex-col hover:shadow-lg transition-all duration-300" data-category="analytics">
+            <div class="h-60 overflow-hidden relative">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#030014]/90 via-transparent to-transparent z-10"></div>
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600" alt="Data Analysis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute top-4 left-4 z-20">
+                <span class="px-3 py-1 text-[9px] font-orbitron font-bold tracking-widest rounded bg-slate-950/70 border border-white/10 text-accent-blue backdrop-blur-sm uppercase">Data Analytics</span>
+              </div>
+            </div>
+            <div class="p-8 flex flex-col justify-between flex-grow space-y-6">
+              <div class="space-y-4">
+                <h3 class="text-xl sm:text-2xl font-bold font-orbitron text-slate-100 light:text-slate-800">Data Wrangling & Analysis Project</h3>
+                <p class="text-slate-400 light:text-slate-600 text-sm leading-relaxed font-light font-orbitron italic">"An end-to-end data pipeline implementing cleaning, validation, and statistical correlation modeling."</p>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-300 light:text-slate-700 font-light leading-relaxed">
+                  <li class="relative pl-5 before:content-['⚡'] before:absolute before:left-0 before:text-accent-blue before:text-[10px]">Performed data acquisition and wrangling on multi-source datasets using Pandas and NumPy to ensure high reliability.</li>
+                  <li class="relative pl-5 before:content-['⚡'] before:absolute before:left-0 before:text-accent-blue before:text-[10px]">Applied cleaning techniques including outlier detection, missing value imputation, and correlation checks.</li>
+                  <li class="relative pl-5 before:content-['⚡'] before:absolute before:left-0 before:text-accent-blue before:text-[10px]">Combined scattered records through relational joins to prepare unified data files.</li>
+                </ul>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-[9px] rounded bg-slate-900/60 light:bg-slate-200/60 border border-slate-800/20 text-slate-400 font-mono">Python</span>
+                <span class="px-2 py-0.5 text-[9px] rounded bg-slate-900/60 light:bg-slate-200/60 border border-slate-800/20 text-slate-400 font-mono">Pandas</span>
+                <span class="px-2 py-0.5 text-[9px] rounded bg-slate-900/60 light:bg-slate-200/60 border border-slate-800/20 text-slate-400 font-mono">NumPy</span>
+                <span class="px-2 py-0.5 text-[9px] rounded bg-slate-900/60 light:bg-slate-200/60 border border-slate-800/20 text-slate-400 font-mono">Jupyter</span>
+              </div>
+              <div class="flex items-center justify-between pt-5 border-t border-slate-800/30">
+                <a href="https://github.com/aryan-pal" target="_blank" class="flex items-center space-x-2 text-sm text-slate-400 light:text-slate-600 hover:text-white light:hover:text-black">
+                  <i class="fab fa-github"></i> <span class="font-orbitron font-semibold tracking-wide">Repository</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 text-sm text-accent-blue hover:text-accent-purple" onclick="event.preventDefault()">
+                  <i class="fas fa-external-link-alt"></i> <span class="font-orbitron font-semibold tracking-wide">Live Demo</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-24 relative overflow-hidden bg-grid-cyber">
+      <div class="max-w-5xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-orbitron text-gradient-purple-blue inline-block">
+            Activities & Experience
+          </h2>
+          <div class="h-[2px] w-20 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-2"></div>
+        </div>
+
+        <div class="relative border-l-2 border-slate-700/50 light:border-slate-300/50 ml-4 md:ml-32 space-y-12">
+          <!-- Job 1 -->
+          <div class="relative pl-8 md:pl-12">
+            <span class="absolute -left-[17px] top-1.5 flex items-center justify-center w-8 h-8 rounded-full bg-slate-950 border-2 border-accent-blue text-accent-blue shadow-md z-10 text-xs">
+              <i class="fas fa-user-check"></i>
+            </span>
+            <div class="hidden md:block absolute -left-48 top-2 w-36 text-right text-xs font-orbitron font-semibold text-slate-400 light:text-slate-600 tracking-wider">
+              Feb 2026 - Present
+            </div>
+            <div class="glassmorphism p-6 rounded-2xl border border-white/5 hover:scale-[1.01] transition-all relative overflow-hidden">
+              <span class="md:hidden block text-xs font-orbitron font-medium text-accent-blue tracking-wide mb-2">Feb 2026 - Present</span>
+              <h3 class="text-xl font-bold font-orbitron text-slate-200 light:text-slate-800">Active IEEE Student Member</h3>
+              <p class="text-sm font-semibold text-accent-blue font-orbitron">IEEE Student Branch</p>
+              <p class="text-slate-400 light:text-slate-600 text-sm font-light leading-relaxed mb-4 text-justify mt-2">Engaging in technical webinars, workshops, and community initiatives. Participating in collaborative learning tracks focused on bio-inspired circuits and modern power systems.</p>
+              <div class="flex gap-2">
+                <span class="px-2.5 py-1 text-[10px] font-orbitron rounded bg-slate-900/40 light:bg-slate-200/50 border border-slate-700/20 text-slate-400">IEEE</span>
+                <span class="px-2.5 py-1 text-[10px] font-orbitron rounded bg-slate-900/40 light:bg-slate-200/50 border border-slate-700/20 text-slate-400">Community</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Job 2 -->
+          <div class="relative pl-8 md:pl-12">
+            <span class="absolute -left-[17px] top-1.5 flex items-center justify-center w-8 h-8 rounded-full bg-slate-950 border-2 border-accent-blue text-accent-blue shadow-md z-10 text-xs">
+              <i class="fas fa-laptop-code"></i>
+            </span>
+            <div class="hidden md:block absolute -left-48 top-2 w-36 text-right text-xs font-orbitron font-semibold text-slate-400 light:text-slate-600 tracking-wider">
+              June 2025 - Present
+            </div>
+            <div class="glassmorphism p-6 rounded-2xl border border-white/5 hover:scale-[1.01] transition-all relative overflow-hidden">
+              <span class="md:hidden block text-xs font-orbitron font-medium text-accent-blue tracking-wide mb-2">June 2025 - Present</span>
+              <h3 class="text-xl font-bold font-orbitron text-slate-200 light:text-slate-800">Personal Project Developer</h3>
+              <p class="text-sm font-semibold text-accent-blue font-orbitron">Independent Open Source</p>
+              <p class="text-slate-400 light:text-slate-600 text-sm font-light leading-relaxed mb-4 text-justify mt-2">Creating, compiling, and managing personal tools focused on web scraping, text analytics, and exploratory data analysis. Structuring automation flows to collect, parse, and analyze digital publications.</p>
+              <div class="flex gap-2">
+                <span class="px-2.5 py-1 text-[10px] font-orbitron rounded bg-slate-900/40 light:bg-slate-200/50 border border-slate-700/20 text-slate-400">Python</span>
+                <span class="px-2.5 py-1 text-[10px] font-orbitron rounded bg-slate-900/40 light:bg-slate-200/50 border border-slate-700/20 text-slate-400">Web Scraping</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-24 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-orbitron text-gradient-purple-blue inline-block">
+            Certifications
+          </h2>
+          <div class="h-[2px] w-20 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <!-- Cert 1 -->
+          <div onclick="openLightbox('IEEE Keynote Certificate', 'src/assets/cert_ieee.png', 'IEEE Educational Activities', '5 May 2026', 'IEEE-PDH-17827')" class="glassmorphism rounded-2xl border border-white/5 overflow-hidden flex flex-col group cursor-pointer hover:border-accent-blue/35 transition-colors">
+            <div class="h-64 bg-slate-950 overflow-hidden relative">
+              <img src="src/assets/cert_ieee.png" alt="IEEE Cert" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-[#030014]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="p-3 rounded-full bg-[#030014]/80 text-accent-blue border border-accent-blue/30 backdrop-blur-sm"><i class="fas fa-search-plus text-base"></i></span>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h3 class="text-lg font-bold font-orbitron text-slate-200 dark:text-slate-200 light:text-slate-800">Keynote: Bio-Inspired Circuits and Systems</h3>
+              <p class="text-xs font-semibold text-accent-purple font-orbitron">IEEE Educational Activities</p>
+              <div class="flex justify-between items-center text-xs text-slate-500 pt-2 border-t border-slate-850">
+                <span>Issued: May 2026</span>
+                <span>ID: IEEE-PDH-17827</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div onclick="openLightbox('Powering the Future Webinar Cert', 'src/assets/cert_scholars.png', 'Scholars Colab & IEEE PES-IAS Delhi Section', 'February 21st, 2026', 'SCS2102202623')" class="glassmorphism rounded-2xl border border-white/5 overflow-hidden flex flex-col group cursor-pointer hover:border-accent-blue/35 transition-colors">
+            <div class="h-64 bg-slate-950 overflow-hidden relative">
+              <img src="src/assets/cert_scholars.png" alt="Scholars Cert" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-[#030014]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="p-3 rounded-full bg-[#030014]/80 text-accent-blue border border-accent-blue/30 backdrop-blur-sm"><i class="fas fa-search-plus text-base"></i></span>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h3 class="text-lg font-bold font-orbitron text-slate-200 dark:text-slate-200 light:text-slate-800">Powering the Future: Innovations in Modern Power Systems</h3>
+              <p class="text-xs font-semibold text-accent-purple font-orbitron">Scholars Colab & IEEE PES-IAS Delhi Section</p>
+              <div class="flex justify-between items-center text-xs text-slate-500 pt-2 border-t border-slate-850">
+                <span>Issued: Feb 2026</span>
+                <span>ID: SCS2102202623</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-24 relative overflow-hidden bg-grid-cyber">
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-orbitron text-gradient-purple-blue inline-block">
+            Achievements & Milestones
+          </h2>
+          <div class="h-[2px] w-20 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+          <!-- Mil 1 -->
+          <div class="glassmorphism p-6 rounded-2xl border border-white/5 flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-accent-blue to-accent-purple"></div>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold font-orbitron text-accent-blue px-2 py-0.5 rounded bg-accent-blue/10 border border-accent-blue/20">May 2026</span>
+                <span class="text-xl text-yellow-400"><i class="fas fa-award"></i></span>
+              </div>
+              <h3 class="text-base font-bold font-orbitron text-slate-100 dark:text-slate-100 light:text-slate-800">IEEE Keynote Certificate</h3>
+              <p class="text-slate-400 light:text-slate-600 text-xs font-light">Completed professional development keynote on bio-inspired circuits and computational logic gates.</p>
+            </div>
+          </div>
+
+          <!-- Mil 2 -->
+          <div class="glassmorphism p-6 rounded-2xl border border-white/5 flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-accent-blue to-accent-purple"></div>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold font-orbitron text-accent-blue px-2 py-0.5 rounded bg-accent-blue/10 border border-accent-blue/20">Feb 2026</span>
+                <span class="text-xl text-accent-blue"><i class="fas fa-globe"></i></span>
+              </div>
+              <h3 class="text-base font-bold font-orbitron text-slate-100 dark:text-slate-100 light:text-slate-800">Attended IEEE Webinar</h3>
+              <p class="text-slate-400 light:text-slate-600 text-xs font-light">Participated in Powering the Future webinar covering modern automation and computational engineering.</p>
+            </div>
+          </div>
+
+          <!-- Mil 3 -->
+          <div class="glassmorphism p-6 rounded-2xl border border-white/5 flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-accent-blue to-accent-purple"></div>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold font-orbitron text-accent-blue px-2 py-0.5 rounded bg-accent-blue/10 border border-accent-blue/20">June 2025</span>
+                <span class="text-xl text-emerald-400"><i class="fas fa-laptop-code"></i></span>
+              </div>
+              <h3 class="text-base font-bold font-orbitron text-slate-100 dark:text-slate-100 light:text-slate-800">Data Scraping Completion</h3>
+              <p class="text-slate-400 light:text-slate-600 text-xs font-light">Constructed clean web crawling and mining pipelines using Python packages (BeautifulSoup and Pandas).</p>
+            </div>
+          </div>
+
+          <!-- Mil 4 -->
+          <div class="glassmorphism p-6 rounded-2xl border border-white/5 flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-accent-blue to-accent-purple"></div>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold font-orbitron text-accent-blue px-2 py-0.5 rounded bg-accent-blue/10 border border-accent-blue/20">Sept 2024</span>
+                <span class="text-xl text-accent-purple"><i class="fas fa-users"></i></span>
+              </div>
+              <h3 class="text-base font-bold font-orbitron text-slate-100 dark:text-slate-100 light:text-slate-800">Collaborative Study Circles</h3>
+              <p class="text-slate-400 light:text-slate-600 text-xs font-light">Engaged in collaborative algorithm evaluation circles to test and document C++ code structures.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-orbitron text-gradient-purple-blue inline-block">
+            Education Timeline
+          </h2>
+          <div class="h-[2px] w-20 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-2"></div>
+        </div>
+
+        <div class="relative border-l-2 border-slate-700/50 light:border-slate-300/50 ml-4 space-y-10">
+          <!-- B.Tech -->
+          <div class="relative pl-8 md:pl-12">
+            <span class="absolute -left-[17px] top-1 flex items-center justify-center w-8 h-8 rounded-full bg-slate-950 border-2 border-accent-purple text-accent-purple z-10">
+              <i class="fas fa-graduation-cap text-xs"></i>
+            </span>
+            <div class="glassmorphism p-6 rounded-2xl border border-white/5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg font-bold font-orbitron text-slate-200 dark:text-slate-200 light:text-slate-800">B.Tech in Artificial Intelligence & Machine Learning</h3>
+                  <p class="text-sm font-semibold text-slate-450 dark:text-slate-400 light:text-slate-600">Acropolis Institute of Technology and Research</p>
+                </div>
+                <span class="text-xs font-orbitron font-semibold text-accent-blue px-3 py-1 rounded-full bg-accent-blue/10 border border-accent-blue/20 self-start sm:self-auto">2024 - 2028 (Currently Pursuing)</span>
+              </div>
+              <p class="text-slate-400 light:text-slate-600 text-sm font-light text-justify">Studying foundational neural structures, supervised algorithms, statistical preprocessing, linear calculations, and programming structures in C++ and Python.</p>
+            </div>
+          </div>
+
+          <!-- XII -->
+          <div class="relative pl-8 md:pl-12">
+            <span class="absolute -left-[17px] top-1 flex items-center justify-center w-8 h-8 rounded-full bg-slate-950 border-2 border-accent-purple text-accent-purple z-10">
+              <i class="fas fa-graduation-cap text-xs"></i>
+            </span>
+            <div class="glassmorphism p-6 rounded-2xl border border-white/5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg font-bold font-orbitron text-slate-200 dark:text-slate-200 light:text-slate-800">Class XII (Senior Secondary School)</h3>
+                  <p class="text-sm font-semibold text-slate-455 dark:text-slate-400 light:text-slate-600">Science Stream (CBSE / State Board)</p>
+                </div>
+                <span class="text-xs font-orbitron font-semibold text-accent-blue px-3 py-1 rounded-full bg-accent-blue/10 border border-accent-blue/20 self-start sm:self-auto">2022 - 2024</span>
+              </div>
+              <p class="text-sm font-bold font-orbitron text-accent-purple mb-3">Percentage: 69.0%</p>
+              <p class="text-slate-400 light:text-slate-600 text-sm font-light text-justify">Core subjects: Mathematics, Physics, Chemistry, Computer Science.</p>
+            </div>
+          </div>
+
+          <!-- X -->
+          <div class="relative pl-8 md:pl-12">
+            <span class="absolute -left-[17px] top-1 flex items-center justify-center w-8 h-8 rounded-full bg-slate-950 border-2 border-accent-purple text-accent-purple z-10">
+              <i class="fas fa-graduation-cap text-xs"></i>
+            </span>
+            <div class="glassmorphism p-6 rounded-2xl border border-white/5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-lg font-bold font-orbitron text-slate-200 dark:text-slate-200 light:text-slate-800">Class X (Secondary School)</h3>
+                  <p class="text-sm font-semibold text-slate-455 dark:text-slate-400 light:text-slate-600">CBSE / State Board</p>
+                </div>
+                <span class="text-xs font-orbitron font-semibold text-accent-blue px-3 py-1 rounded-full bg-accent-blue/10 border border-accent-blue/20 self-start sm:self-auto">2020 - 2022</span>
+              </div>
+              <p class="text-sm font-bold font-orbitron text-accent-purple mb-3">Percentage: 65.0%</p>
+              <p class="text-slate-400 light:text-slate-600 text-sm font-light text-justify">General core studies, foundational science and mathematics.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative overflow-hidden bg-grid-cyber">
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-orbitron text-gradient-purple-blue inline-block">
+            Connect With Me
+          </h2>
+          <div class="h-[2px] w-20 bg-gradient-to-r from-accent-blue to-accent-purple mx-auto mt-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Info Column -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <div class="glassmorphism p-8 rounded-2xl border border-white/5 space-y-8 flex-grow">
+              <h3 class="text-2xl font-bold font-orbitron text-slate-200 dark:text-slate-200 light:text-slate-800">Contact Details</h3>
+              
+              <div class="space-y-6">
+                <!-- Email -->
+                <div class="flex items-center space-x-4 group">
+                  <div class="p-3.5 rounded-xl bg-slate-900/50 light:bg-slate-200/50 text-accent-blue"><i class="fas fa-envelope text-lg"></i></div>
+                  <div>
+                    <span class="block text-xs font-semibold text-slate-500 font-orbitron uppercase tracking-wider">Email</span>
+                    <a href="mailto:palaryan7546@gmail.com" class="text-slate-300 light:text-slate-700 text-sm hover:text-accent-blue">palaryan7546@gmail.com</a>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="flex items-center space-x-4 group">
+                  <div class="p-3.5 rounded-xl bg-slate-900/50 light:bg-slate-200/50 text-accent-purple"><i class="fas fa-phone text-lg"></i></div>
+                  <div>
+                    <span class="block text-xs font-semibold text-slate-500 font-orbitron uppercase tracking-wider">Phone</span>
+                    <a href="tel:+919109163433" class="text-slate-300 light:text-slate-700 text-sm hover:text-accent-blue">+91 9109163433</a>
+                  </div>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="flex items-center space-x-4 group">
+                  <div class="p-3.5 rounded-xl bg-slate-900/50 light:bg-slate-200/50 text-accent-neon"><i class="fab fa-linkedin-in text-lg"></i></div>
+                  <div>
+                    <span class="block text-xs font-semibold text-slate-500 font-orbitron uppercase tracking-wider">LinkedIn</span>
+                    <a href="https://linkedin.com/in/aryan-pal" target="_blank" class="text-slate-300 light:text-slate-700 text-sm hover:text-accent-blue">linkedin.com/in/aryan-pal</a>
+                  </div>
+                </div>
+
+                <!-- Location -->
+                <div class="flex items-center space-x-4 group">
+                  <div class="p-3.5 rounded-xl bg-slate-900/50 light:bg-slate-200/50 text-accent-blue"><i class="fas fa-map-marker-alt text-lg"></i></div>
+                  <div>
+                    <span class="block text-xs font-semibold text-slate-500 font-orbitron uppercase tracking-wider">Location</span>
+                    <span class="text-slate-300 light:text-slate-700 text-sm">Dewas, India</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-6 border-t border-slate-800/30">
+                <a href="public/aryan_pal_resume.pdf" download="Aryan_Pal_Resume.pdf" class="w-full py-3.5 glassmorphism font-orbitron font-bold text-xs tracking-wider uppercase text-slate-300 light:text-slate-705 hover:text-accent-blue rounded-lg flex items-center justify-center space-x-2">
+                  <i class="fas fa-download"></i> <span>Download Resume PDF</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="glassmorphism p-8 rounded-2xl border border-white/5 space-y-6">
+              <h3 class="text-2xl font-bold font-orbitron text-slate-200 light:text-slate-800 font-orbitron">Send a Message</h3>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                  <label for="frm-name" class="text-xs font-semibold font-orbitron text-slate-400 light:text-slate-600 uppercase tracking-wider">Full Name</label>
+                  <input type="text" id="frm-name" required class="w-full px-4 py-3 rounded-lg bg-slate-900/60 light:bg-slate-200/50 border border-slate-700/50 light:border-slate-300/50 text-slate-200 light:text-slate-800 text-sm" placeholder="Enter your name">
+                </div>
+                <div class="space-y-2">
+                  <label for="frm-email" class="text-xs font-semibold font-orbitron text-slate-400 light:text-slate-600 uppercase tracking-wider">Email Address</label>
+                  <input type="email" id="frm-email" required class="w-full px-4 py-3 rounded-lg bg-slate-900/60 light:bg-slate-200/50 border border-slate-700/50 light:border-slate-300/50 text-slate-200 light:text-slate-800 text-sm" placeholder="name@example.com">
+                </div>
+              </div>
+              
+              <div class="space-y-2">
+                <label for="frm-subject" class="text-xs font-semibold font-orbitron text-slate-400 light:text-slate-600 uppercase tracking-wider">Subject</label>
+                <input type="text" id="frm-subject" class="w-full px-4 py-3 rounded-lg bg-slate-900/60 light:bg-slate-200/50 border border-slate-700/50 light:border-slate-300/50 text-slate-200 light:text-slate-800 text-sm" placeholder="Enter message subject">
+              </div>
+
+              <div class="space-y-2">
+                <label for="frm-message" class="text-xs font-semibold font-orbitron text-slate-400 light:text-slate-600 uppercase tracking-wider">Message Details</label>
+                <textarea id="frm-message" required rows="4" class="w-full px-4 py-3 rounded-lg bg-slate-900/60 light:bg-slate-200/50 border border-slate-700/50 light:border-slate-300/50 text-slate-200 light:text-slate-800 text-sm resize-none" placeholder="Type your message here..."></textarea>
+              </div>
+
+              <button type="submit" id="btn-submit" class="w-full px-6 py-3.5 bg-gradient-to-r from-accent-blue to-accent-purple text-slate-950 font-orbitron font-bold rounded-lg hover:shadow-lg transition-all flex items-center justify-center space-x-2">
+                <span>Transmit Message</span> <i class="fas fa-paper-plane text-xs"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-[#02000a] light:bg-slate-100 border-t border-white/5 light:border-black/5 py-12 overflow-hidden">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] h-[80px] bg-accent-blue/10 rounded-full blur-[80px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0 relative z-10">
+        <div class="text-center md:text-left space-y-2">
+          <span class="font-orbitron font-extrabold text-lg tracking-wider text-gradient-purple-blue block">Aryan Pal</span>
+          <span class="text-slate-500 light:text-slate-500 text-xs font-light font-orbitron tracking-wider">
+            B.Tech AIML Student | XYZ / Acropolis Institute
+          </span>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+          <a href="#home" class="text-slate-400 light:text-slate-600 hover:text-accent-blue transition-colors font-orbitron">Home</a>
+          <a href="#about" class="text-slate-400 light:text-slate-600 hover:text-accent-blue transition-colors font-orbitron">About</a>
+          <a href="#skills" class="text-slate-400 light:text-slate-600 hover:text-accent-blue transition-colors font-orbitron">Skills</a>
+          <a href="#projects" class="text-slate-400 light:text-slate-600 hover:text-accent-blue transition-colors font-orbitron">Projects</a>
+          <a href="#contact" class="text-slate-400 light:text-slate-600 hover:text-accent-blue transition-colors font-orbitron">Contact</a>
+        </div>
+
+        <div class="flex flex-col items-center md:items-end space-y-4">
+          <div class="flex space-x-4">
+            <a href="https://github.com/aryan-pal" target="_blank" class="text-slate-400 light:text-slate-600 hover:text-accent-blue hover:scale-110 transition-all"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/aryan-pal" target="_blank" class="text-slate-400 light:text-slate-600 hover:text-accent-blue hover:scale-110 transition-all"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:palaryan7546@gmail.com" class="text-slate-400 light:text-slate-600 hover:text-accent-blue hover:scale-110 transition-all"><i class="fas fa-envelope"></i></a>
+          </div>
+          <span class="text-slate-650 light:text-slate-500 text-[10px] font-orbitron tracking-wider">
+            &copy; <span id="year"></span> Aryan Pal. All rights reserved.
+          </span>
+        </div>
+      </div>
+      
+      <button id="scroll-to-top" class="fixed bottom-6 left-6 z-50 p-3 bg-gradient-to-r from-accent-blue to-accent-purple text-slate-950 rounded-full shadow-lg hover:scale-110 transition-all focus:outline-none hidden" aria-label="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- Lightbox Modal container -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-[#030014]/95 backdrop-blur-md items-center justify-center p-4 hidden transition-opacity duration-300 opacity-0">
+    <div class="relative max-w-4xl w-full glassmorphism rounded-2xl border border-white/10 overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center px-6 py-4 border-b border-white/5 bg-slate-900/60 light:bg-slate-200/60">
+        <span id="lb-modal-title" class="font-orbitron font-bold text-sm tracking-wide text-gradient-purple-blue">Certificate Details</span>
+        <button onclick="closeLightbox()" class="p-1.5 rounded-full hover:bg-white/10 text-slate-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
+      </div>
+      <div class="p-4 bg-slate-950 flex justify-center items-center max-h-[70vh] overflow-y-auto">
+        <img id="lb-modal-image" src="" alt="Certificate View" class="max-h-[60vh] object-contain rounded-lg border border-white/5">
+      </div>
+      <div class="p-6 bg-slate-900/40 light:bg-slate-200/40 border-t border-white/5 space-y-2">
+        <h4 id="lb-cert-title" class="text-lg font-bold font-orbitron text-slate-200 light:text-slate-800">Title</h4>
+        <p id="lb-cert-issuer" class="text-sm font-semibold text-accent-blue font-orbitron">Issuer</p>
+        <div class="flex justify-between items-center text-xs text-slate-500 font-light pt-2">
+          <span id="lb-cert-date">Date</span>
+          <span id="lb-cert-id" class="font-mono">ID</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Custom lag cursor trail logic
+    const cursorCircle = document.getElementById('custom-cursor-circle');
+    const cursorDot = document.getElementById('custom-cursor-dot');
+    let mouseX = -100, mouseY = -100;
+    let circleX = -100, circleY = -100;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top = mouseY + 'px';
+    });
+
+    function updateCursorTrail() {
+      const dx = mouseX - circleX;
+      const dy = mouseY - circleY;
+      circleX += dx * 0.16;
+      circleY += dy * 0.16;
+      cursorCircle.style.left = circleX + 'px';
+      cursorCircle.style.top = circleY + 'px';
+      requestAnimationFrame(updateCursorTrail);
+    }
+    requestAnimationFrame(updateCursorTrail);
+
+    // Loader count
+    let percentage = 0;
+    const loaderPercent = document.getElementById('loader-percent');
+    const loaderBar = document.getElementById('loader-bar');
+    const preloader = document.getElementById('preloader');
+    const appContent = document.getElementById('app-content');
+
+    const loaderInterval = setInterval(() => {
+      percentage += Math.floor(Math.random() * 14) + 6;
+      if (percentage >= 100) {
+        percentage = 100;
+        clearInterval(loaderInterval);
+        loaderPercent.innerText = "SYSTEM ONLINE: 100%";
+        loaderBar.style.width = "100%";
+        
+        setTimeout(() => {
+          preloader.classList.add('opacity-0');
+          setTimeout(() => {
+            preloader.style.display = 'none';
+            appContent.classList.remove('opacity-0');
+            appContent.classList.add('opacity-100');
+          }, 500);
+        }, 300);
+      } else {
+        loaderPercent.innerText = "SYSTEM ONLINE: " + percentage + "%";
+        loaderBar.style.width = percentage + "%";
+      }
+    }, 85);
+
+    // Typewriter
+    const titles = [
+      'AI & Machine Learning Enthusiast',
+      'Full Stack Developer',
+      'Future Software Engineer'
+    ];
+    let currentTitleIndex = 0;
+    let currentCharIndex = 0;
+    let isDeleting = false;
+    const typewriterEl = document.getElementById('typewriter');
+    
+    function typeEffect() {
+      const fullWord = titles[currentTitleIndex];
+      
+      if (!isDeleting) {
+        typewriterEl.innerText = fullWord.substring(0, currentCharIndex + 1);
+        currentCharIndex++;
+        if (currentCharIndex === fullWord.length) {
+          isDeleting = true;
+          setTimeout(typeEffect, 1800);
+        } else {
+          setTimeout(typeEffect, 80);
+        }
+      } else {
+        typewriterEl.innerText = fullWord.substring(0, currentCharIndex - 1);
+        currentCharIndex--;
+        if (currentCharIndex === 0) {
+          isDeleting = false;
+          currentTitleIndex = (currentTitleIndex + 1) % titles.length;
+          setTimeout(typeEffect, 400);
+        } else {
+          setTimeout(typeEffect, 45);
+        }
+      }
+    }
+    setTimeout(typeEffect, 1500);
+
+    // Theme Toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeBtnMobile = document.getElementById('theme-toggle-mobile');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeIconMobile = document.getElementById('theme-icon-mobile');
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (isDark) {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+        themeIcon.className = 'fas fa-moon text-xs';
+        themeIconMobile.className = 'fas fa-moon text-xs';
+      } else {
+        document.documentElement.classList.remove('light');
+        document.documentElement.classList.add('dark');
+        themeIcon.className = 'fas fa-sun text-xs';
+        themeIconMobile.className = 'fas fa-sun text-xs';
+      }
+    }
+    themeBtn.addEventListener('click', toggleTheme);
+    themeBtnMobile.addEventListener('click', toggleTheme);
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuBurger = document.getElementById('menu-burger');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (mobileMenu.classList.contains('hidden')) {
+        menuBurger.className = 'fas fa-bars text-xs';
+      } else {
+        menuBurger.className = 'fas fa-times text-xs';
+      }
+    });
+
+    const mobileLinks = document.querySelectorAll('.nav-mobile-link');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBurger.className = 'fas fa-bars text-xs';
+      });
+    });
+
+    // Scroll progress navbar hooks
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = ['home', 'about', 'skills', 'projects', 'experience', 'certifications', 'achievements', 'education', 'contact'];
+    
+    window.addEventListener('scroll', () => {
+      // transparency
+      if (window.scrollY > 20) {
+        navbar.classList.add('py-4', 'bg-[#030014]/75', 'backdrop-blur-md', 'border-b', 'border-white/5', 'shadow-lg');
+        navbar.classList.remove('py-6');
+      } else {
+        navbar.classList.remove('py-4', 'bg-[#030014]/75', 'backdrop-blur-md', 'border-b', 'border-white/5', 'shadow-lg');
+        navbar.classList.add('py-6');
+      }
+
+      // progress bar
+      const progress = document.getElementById('nav-scroll-progress');
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0) {
+        progress.style.width = (window.scrollY / totalHeight) * 100 + '%';
+      }
+
+      // Scroll top button
+      const scrollTopBtn = document.getElementById('scroll-to-top');
+      if (window.scrollY > 400) {
+        scrollTopBtn.classList.remove('hidden');
+      } else {
+        scrollTopBtn.classList.add('hidden');
+      }
+
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // active section hooks
+      let currentSection = 'home';
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 120 && rect.bottom >= 120) {
+            currentSection = section;
+            break;
+          }
+        }
+      }
+      
+      navLinks.forEach(link => {
+        const sectionId = link.getAttribute('href').substring(1);
+        if (sectionId === currentSection) {
+          link.className = 'nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-accent-blue py-1';
+        } else {
+          link.className = 'nav-link text-xs font-semibold font-orbitron uppercase tracking-wider transition-colors hover:text-accent-blue text-slate-400 light:text-slate-600 py-1';
+        }
+      });
+    });
+
+    // Lightbox modal logic
+    const lbModal = document.getElementById('lightbox-modal');
+    const lbImg = document.getElementById('lb-modal-image');
+    const lbTitle = document.getElementById('lb-modal-title');
+    const lbCertTitle = document.getElementById('lb-cert-title');
+    const lbCertIssuer = document.getElementById('lb-cert-issuer');
+    const lbCertDate = document.getElementById('lb-cert-date');
+    const lbCertId = document.getElementById('lb-cert-id');
+
+    function openLightbox(title, imgSrc, issuer, date, id) {
+      lbImg.src = imgSrc;
+      lbTitle.innerText = "Certificate Viewer";
+      lbCertTitle.innerText = title;
+      lbCertIssuer.innerText = issuer;
+      lbCertDate.innerText = "Issued: " + date;
+      lbCertId.innerText = "Credential ID: " + id;
+      
+      lbModal.classList.remove('hidden');
+      lbModal.classList.add('flex');
+      setTimeout(() => {
+        lbModal.classList.remove('opacity-0');
+      }, 50);
+    }
+
+    function closeLightbox() {
+      lbModal.classList.add('opacity-0');
+      setTimeout(() => {
+        lbModal.classList.add('hidden');
+        lbModal.classList.remove('flex');
+      }, 300);
+    }
+
+    lbModal.addEventListener('click', closeLightbox);
+
+    // Project filtering logic
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      // Update buttons
+      buttons.forEach(btn => {
+        if (btn.id === 'filter-btn-' + category) {
+          btn.className = 'filter-btn px-5 py-2 rounded-full font-orbitron text-xs font-semibold tracking-wider transition-all border bg-gradient-to-r from-accent-blue to-accent-purple text-slate-900 border-transparent shadow-lg';
+        } else {
+          btn.className = 'filter-btn px-5 py-2 rounded-full font-orbitron text-xs font-semibold tracking-wider transition-all border glassmorphism border-white/5 text-slate-400 light:text-slate-600 hover:text-accent-blue hover:border-accent-blue/35';
+        }
+      });
+
+      // Filter cards
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'scale(1)';
+          }, 50);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            card.style.display = 'none';
+          }, 300);
+        }
+      });
+    }
+
+    // Neural bg canvas
+    const canvas = document.getElementById('neural-bg');
+    const ctx = canvas.getContext('2d');
+    
+    let particles = [];
+    const connectionDistance = 120;
+    
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.4;
+        this.vy = (Math.random() - 0.5) * 0.4;
+        this.radius = Math.random() * 2 + 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
+        if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.fillStyle = isDark ? 'rgba(0, 242, 254, 0.4)' : 'rgba(79, 172, 254, 0.3)';
+        ctx.fill();
+      }
+    }
+
+    const particleCount = window.innerWidth < 768 ? 40 : 90;
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = document.documentElement.classList.contains('dark');
+      
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          
+          if (dist < connectionDistance) {
+            const opacity = (1 - dist / connectionDistance) * 0.12;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = isDark ? `rgba(168, 85, 247, ${opacity})` : `rgba(79, 172, 254, ${opacity})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    // Form
+    const contactForm = document.getElementById('contact-form');
+    const toast = document.getElementById('contact-toast');
+    const submitBtn = document.getElementById('btn-submit');
+    
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>`;
+      
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>Transmit Message</span> <i class="fas fa-paper-plane text-xs"></i>`;
+        contactForm.reset();
+        
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          toast.classList.remove('translate-y-10', 'opacity-0');
+        }, 50);
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-10', 'opacity-0');
+          setTimeout(() => {
+            toast.classList.add('hidden');
+          }, 300);
+        }, 5000);
+
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
